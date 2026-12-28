@@ -80,6 +80,14 @@ Ricontrollo di F (`verifiche/vf.py`, errore rms %, 6 analisi; ridge e lognormale
 
 Limiti di F: trazione duttile (può sovrastimare la sicurezza), 3D non a convergenza, solo limite superiore. Precedente più vicino da leggere per intero: Vicente da Silva e Antão 2026, doi 10.1680/jgele.25.00023.
 
+## Idea G: meccanismi corretti con danno a gradiente (`ideaG/`)
+`spinta.py`: picco del moltiplicatore sismico con danno a gradiente (nu=0), su pixel, arco di lunghezza. Facciata 0,3745 (h 0,25) contro 0,3698 (h 0,125); parete 0,536 contro 0,509. Passo ininfluente nel caso mediano.
+120 materiali per struttura (ft per zona, cov 0,5). Tabelle complete in `ideaG/esito.txt` (rigenerabili con `python esito.py parete facciata`).
+- **Fatto principale: il picco fragile vale circa metà dell'analisi limite** (mediana 0,54 parete, 0,51 facciata; fino a circa 0,3 in singoli casi). L'analisi limite con trazione duttile da sola NON è cautelativa.
+- **G vince sulla parete, non sulla facciata**: verdetto generale NON dimostrato. Sulla facciata cambia il modo di rottura fra un materiale e l'altro e il rapporto fragile/limite non è costante.
+- Restano 14 casi su 120 della facciata senza discesa del carico osservata: il picco lì è un minorante.
+- Precedenti vicini: Zeng 2024 (tesi, multi-fedeltà per pareti in muratura), Benasciutti-Milani 2008/2010 (superfici di risposta), Vicente da Silva-Antão 2026 (meccanismi riusati). Letti solo i riassunti.
+
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
@@ -89,6 +97,6 @@ Limiti di F: trazione duttile (può sovrastimare la sicurezza), 3D non a converg
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
-1. **Idea G (ipotesi, da provare e verificare in letteratura)**: usare i meccanismi di F come stima rapida e correggerla con pochi calcoli a danno a gradiente, che contengono la fragilità. Prova: facciata piccola 2D, frattile 5% contro molti calcoli diretti a gradiente. Si scarta se non batte ridge/lognormale a pari costo.
-2. Correggere il materiale con nu>0 e validare il gradiente con prove sperimentali.
-3. Solo dopo: 3D.
+1. Prevedere la fragilità invece di supporla costante: es. analisi limite con ft ridotta, o meccanismi presi dai calcoli a gradiente. Provare PRIMA su facciata, poi su una terza geometria mai vista.
+2. Validare `spinta.py` con una prova sperimentale pubblicata su parete.
+3. Leggere per intero i tre precedenti sopra. Solo dopo: 3D.
