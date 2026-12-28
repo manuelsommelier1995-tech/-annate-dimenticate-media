@@ -5,8 +5,9 @@ Obiettivo: metodo FEM non lineare più leggero per murature storiche, a parità 
 Codice riscritto da zero: non deriva dal precedente `pannello_adattivo.py`, i materiali sono altri e i risultati non sono confrontabili numero per numero.
 
 ## File
-- `fem_muratura.py`: materiale, mesh (`pannello`, `arco`), solutori, `Analisi(...).run(lam_max, dl)`
+- `fem_muratura.py`: materiale, mesh (`pannello`, `arco`, `pilastro` 3D), solutori, `Analisi(...).run(lam_max, dl)`
 - `test_fem.py`: tangente numerica, energia di frattura, confronto fra solutori, lati grossi
+- `costo3d.py`: costo di una fattorizzazione 3D; `frontiera.py`: errore contro tempo
 - `confronto.py`: una analisi da riga di comando; `tempi.sh`: tutte le misure; `riassunto.py`, `stato_blocchi.py`: tabelle
 
 ## Metodo
@@ -24,6 +25,27 @@ Danno a sola trazione (Rankine, split s+/s-, crack band), Q4, Newton con tangent
 
 Pannello a 0,7 mm (secondo giro): 49,5 / 28,0 / 17,7 / 10,2 s. Scarto massimo sul taglio con i lati grossi: 0,27%.
 
+Attenzione: questi tempi confrontano la STESSA mesh. A parità di errore vedi sotto.
+
+## Prova 3D e verdetto: il metodo ad albero non conviene
+`pilastro(n)`: cubo 1280 mm, base incastrata, testa spinta a 30 gradi. Un blocco cambiato si aggiorna in 0,08 s contro 3,8 s di Pardiso (n=24), ma il danno raggiunge il 75% dei blocchi a 0,85 mm e il vantaggio sparisce.
+
+Errore sul taglio rispetto a n=24 completo, fino a 0,9 mm (`frontiera.py`; i calcoli n=24 sono stati lanciati in parallelo, tempi indicativi):
+| Calcolo | Tempo | Errore max |
+|---|---|---|
+| FEM n=8 | 1,4 s | 2,05% |
+| FEM n=12 | 7,6 s | 0,88% |
+| FEM n=16 | 27 s | 0,46% |
+| Albero n=16, facce sempre grosse | 14 s | 1,89% |
+| Albero n=24, facce sempre grosse | 57 s | 1,47% |
+| Albero n=24, facce adattive | 390 s | 0,61% |
+| FEM n=24 (riferimento) | 304 s | - |
+
+Una mesh rada con FEM normale è più veloce E più precisa. Nel 2D l'albero è solo in linea: n=96 Pardiso 23,6 s / 0,45%, albero n=128 33,6 s / 0,27%.
+Richardson da mesh rade: valori in `risultati/frontiera.txt`.
+
+**Regola: ogni metodo nuovo va giudicato su errore e tempo insieme, contro mesh più rade, mai a parità di mesh.**
+
 ## Idee provate e scartate
 - **Ricongelare i blocchi danneggiati**: sotto carico monotono sono aperti in media il 31% dei blocchi 16x16 e ne evolvono il 29%. Quasi nulla da richiudere. Da rivalutare con carico ciclico.
 - **Fattorizzazione vecchia + GMRES**: circa 20 iterazioni interne per soluzione, più lento.
@@ -32,11 +54,12 @@ Pannello a 0,7 mm (secondo giro): 49,5 / 28,0 / 17,7 / 10,2 s. Scarto massimo su
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
-- Materiali non calibrati; manca lo schiacciamento; solo 2D e carico monotono; albero in Python.
+- Materiali non calibrati; manca lo schiacciamento; solo carico monotono; albero in Python.
 - Nessuna novità dimostrata: condensazione adattiva (Llau 2015, Mezher 2022), rifattorizzazione parziale e riduzione delle interfacce sono note.
 
+- Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
+
 ## Prossimi passi
-1. Prova 3D su blocco piccolo: è lì che la riduzione delle interfacce dovrebbe pesare di più (ipotesi da verificare).
-2. Robustezza dell'arco (controllo ad arco di lunghezza) e poi volta.
-3. Danno a compressione, confronto con prove sperimentali.
-4. Leggere Llau e Mezher per intero.
+1. Elemento grosso ma accurato (ordine più alto o mesh adattiva che parte rada): obiettivo sul pilastro errore < 0,5% in meno di 7,6 s.
+2. Misurare anche l'errore locale sulle fessure.
+3. Robustezza dell'arco, danno a compressione, confronto con prove sperimentali.

@@ -7,8 +7,8 @@ import numpy as np
 from fem_muratura import *
 
 def lancia(geo, n, sol, soglia, foglia, lam, dl, salva=None, lati=None):
-    g = pannello(n) if geo == 'pannello' else arco(16 * n, n)
-    a = Analisi(g[0], Materiale(), *g[1:], solutore=sol, soglia=soglia, foglia=foglia, soglia_lati=lati).run(lam, dl)
+    g = pilastro(n) if geo == 'pilastro' else pannello(n) if geo == 'pannello' else arco(16 * n, n)
+    a = Analisi(g[0], (Materiale3D if geo == 'pilastro' else Materiale)(), *g[1:], solutore=sol, soglia=soglia, foglia=foglia, soglia_lati=lati).run(lam, dl)
     if salva:
         np.savez_compressed(salva, hist=np.array(a.hist), d=np.array(a.storia_d), u=a.u)
     return dict(geo=geo, n=n, gdl=int(g[0].ndof), sol=sol, soglia=soglia, foglia=foglia, lam=lam,

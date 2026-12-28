@@ -74,6 +74,54 @@ class Materiale:
         return sig, r, d, Dt
 
 
+class Materiale3D(Materiale):
+    """Stessa legge in 3D. Voigt: xx yy zz xy yz zx, scorrimenti ingegneristici."""
+    IV = (np.array([0, 1, 2, 0, 1, 2]), np.array([0, 1, 2, 1, 2, 0]))
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        G = self.E / 2 / (1 + self.nu); l = self.E * self.nu / (1 + self.nu) / (1 - 2 * self.nu)
+        self.D = np.diag([2 * G] * 3 + [G] * 3); self.D[:3, :3] += l
+
+    def risposta(self, eps, r_old, A, tangente=True, secante=False):
+        i, j = self.IV
+        s = eps @ self.D; ft = self.ft; r = r_old.copy()
+        # maggiorazione di Gershgorin: evita gli autovalori dove non servono
+        sup = np.max([s[:, 0] + abs(s[:, 3]) + abs(s[:, 5]), s[:, 1] + abs(s[:, 3]) + abs(s[:, 4]),
+                      s[:, 2] + abs(s[:, 4]) + abs(s[:, 5])], axis=0)
+        a = np.flatnonzero((sup > r_old) | ((r_old > ft) & (sup > 0)))
+        T = np.empty((len(a), 3, 3)); T[:, i, j] = s[a]; T[:, j, i] = s[a]
+        va, ve = np.linalg.eigh(T)
+        r[a] = np.maximum(r_old[a], va[:, 2])
+        ex = np.exp(-A * (r - ft) / ft); d = 1 - ft / r * ex
+        k = (d[a] > 0) & (va[:, 2] > 0); a, va, ve = a[k], va[k], ve[k]
+        p = np.maximum(va, 0); da = d[a]
+        spl = np.einsum('na,nka,nka->nk', p, ve[:, i], ve[:, j])
+        sig = s.copy(); sig[a] -= da[:, None] * spl
+        if not tangente:
+            return sig, r, d, None
+        Dt = np.broadcast_to(self.D, (len(s), 6, 6)).copy()
+        if len(a):
+            w = np.array([1., 1, 1, 2, 2, 2]); P = np.zeros((len(a), 6, 6))
+            for x in range(3):
+                for y in range(x, 3):
+                    q = (ve[:, i, x] * ve[:, j, y] + ve[:, i, y] * ve[:, j, x]) / 2
+                    dv = va[:, y] - va[:, x]
+                    g = (va[:, x] > 0) * 1.
+                    if x != y:
+                        ok = dv > 1e-9
+                        g[ok] = (p[ok, y] - p[ok, x]) / dv[ok]; g *= 2
+                    P += (g[:, None] * q)[:, :, None] * (q * w)[:, None, :]
+                    if x == y == 2:
+                        n1 = q * w
+            Q = da[:, None, None] * P
+            if not secante:
+                dp = (va[:, 2] > r_old[a]) * ex[a] * (ft / r[a]**2 + A[a] / r[a])
+                Q += (dp[:, None] * spl)[:, :, None] * n1[:, None, :]
+            Dt[a] -= Q @ self.D
+        return sig, r, d, Dt
+
+
 class Mesh:
     """xy (nn,2), el (ne,4). `gdl` (2nn,) mappa sui gdl ridotti: >=0 libero, -1 imposto."""
     def __init__(self, xy, el, spess, gdl):
@@ -98,14 +146,47 @@ class Mesh:
         self.lch = np.sqrt(self.w.sum(1) / spess)
         self.edof = np.stack([2 * el, 2 * el + 1], 2).reshape(ne, 8)
         self.egdl = gdl[self.edof]
+        self.blocchi = None                 # facoltativo: elemento -> foglia
+
+
+class Mesh3D:
+    """Esaedri a 8 nodi su griglia regolare n x n x nz, lato h; blocchi m^3."""
+    def __init__(self, n, nz, h, m=4):
+        self.griglia, self.passo = (n, n, nz), m
+        I = np.stack(np.meshgrid(*[np.arange(k + 1) for k in self.griglia], indexing='ij'), -1).reshape(-1, 3)
+        self.ijk, self.xy = I, I * float(h)
+        num = lambda a: (a[..., 0] * (n + 1) + a[..., 1]) * (nz + 1) + a[..., 2]
+        self.num = num
+        E = np.stack(np.meshgrid(*[np.arange(k) for k in self.griglia], indexing='ij'), -1).reshape(-1, 3)
+        v = np.array([[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]])
+        self.el = num(E[:, None] + v)
+        b = E // m
+        self.blocchi = (b[:, 0] * 1000 + b[:, 1]) * 1000 + b[:, 2]
+        ne = len(E); s = 2 * v - 1; B = np.zeros((8, 6, 24))
+        for k, g in enumerate(s / np.sqrt(3)):
+            q = 1 + s * g
+            G = s * np.stack([q[:, 1] * q[:, 2], q[:, 0] * q[:, 2], q[:, 0] * q[:, 1]], 1) / 8 * 2 / h
+            x, y, z = G.T
+            B[k, 0, 0::3] = x; B[k, 1, 1::3] = y; B[k, 2, 2::3] = z
+            B[k, 3, 0::3] = y; B[k, 3, 1::3] = x
+            B[k, 4, 1::3] = z; B[k, 4, 2::3] = y
+            B[k, 5, 0::3] = z; B[k, 5, 2::3] = x
+        self.B = np.broadcast_to(B, (ne, 8, 6, 24))
+        self.w = np.full((ne, 8), h**3 / 8)
+        self.lch = np.full(ne, float(h))
+        self.edof = (3 * self.el[:, :, None] + np.arange(3)).reshape(ne, 24)
+
+    def imposta(self, gdl):
+        self.gdl, self.ndof, self.egdl = gdl, gdl.max() + 1, gdl[self.edof]
 
 
 class Completo:
     """FEM completo: assembla e fattorizza tutto a ogni aggiornamento."""
     def __init__(self, mesh, tipo):
         self.tipo, n = tipo, mesh.ndof
-        i = np.repeat(mesh.egdl, 8, 1).ravel()
-        j = np.tile(mesh.egdl, (1, 8)).ravel()
+        q = mesh.egdl.shape[1]
+        i = np.repeat(mesh.egdl, q, 1).ravel()
+        j = np.tile(mesh.egdl, (1, q)).ravel()
         self.ok = (i >= 0) & (j >= 0)
         i, j = i[self.ok].astype(np.int64), j[self.ok]
         if tipo == 'pardiso':               # CSR
@@ -145,28 +226,37 @@ class Completo:
 
 
 def rigidezze(B, w, Dt):
-    ne = len(B)
-    DB = (Dt.reshape(ne, 4, 3, 3) @ B) * w[:, :, None, None]
-    return B.reshape(ne, 12, 8).transpose(0, 2, 1) @ DB.reshape(ne, 12, 8)
+    ne, ng, nv, q = B.shape
+    DB = (Dt.reshape(ne, ng, nv, nv) @ B) * w[:, :, None, None]
+    return B.reshape(ne, ng * nv, q).transpose(0, 2, 1) @ DB.reshape(ne, ng * nv, q)
 
 
 class Albero:
     """Bisezione ricorsiva degli elementi; ogni nodo elimina i gdl interni e passa
     al padre il complemento di Schur. Vale per qualsiasi geometria."""
-    def __init__(self, mesh, foglia=64, soglia=0., E=1., lati=False):
+    def __init__(self, mesh, foglia=64, soglia=0., E=1., lati=False, u_imp=None):
         self.mesh, self.soglia = mesh, soglia * E
         cen = mesh.xy[mesh.el].mean(1)
         self.nodi = []                      # ordine: figli prima dei padri
         self.foglie = []
 
+        bl = mesh.blocchi
+        if bl is not None:                  # si taglia solo fra blocchi
+            bl = np.unique(bl, return_inverse=True)[1]; nb = np.bincount(bl)
+            cen = np.stack([np.bincount(bl, c) / nb for c in cen.T], 1)[bl]
+
         def dividi(e):
-            if len(e) <= foglia:
+            if (len(e) <= foglia) if bl is None else (bl[e] == bl[e[0]]).all():
                 nodo = dict(e=e, figli=[], g=np.unique(mesh.egdl[e]))
                 self.foglie.append(len(self.nodi))
             else:
                 c = cen[e]
                 o = np.argsort(c[:, np.argmax(np.ptp(c, axis=0))], kind='stable')
                 h = len(e) // 2
+                if bl is not None:
+                    x = c[o, np.argmax(np.ptp(c, axis=0))]
+                    t = np.flatnonzero(np.diff(x) > 1e-6) + 1
+                    h = t[np.argmin(abs(t - h))]
                 f = [dividi(np.sort(e[o[:h]])), dividi(np.sort(e[o[h:]]))]
                 nodo = dict(e=None, figli=f, g=None)
             self.nodi.append(nodo)
@@ -185,7 +275,8 @@ class Albero:
                                minlength=mesh.ndof)
         for k in range(len(self.nodi)):
             self.simbolica(k)
-        self.lati = self.trova_lati() if lati else []
+        self.u_imp = u_imp
+        self.lati = [] if not lati else self.trova_facce() if hasattr(mesh, 'ijk') else self.trova_lati()
         self.C = None
         if self.lati:
             self.vincola(range(len(self.foglie)))
@@ -217,9 +308,9 @@ class Albero:
             nd['perm'] = nd['C'][:, np.searchsorted(g, ord_)]
             loc[nd['g0']] = np.arange(len(nd['g0'])); n = len(nd['g0'])
         eg = mesh.egdl[nd['e']]
-        l = loc[eg]
-        i = np.repeat(l, 8, 1).ravel(); j = np.tile(l, (1, 8)).ravel()
-        nd['ok'] = ((np.repeat(eg, 8, 1) >= 0) & (np.tile(eg, (1, 8)) >= 0)).ravel()
+        l, q = loc[eg], eg.shape[1]
+        i = np.repeat(l, q, 1).ravel(); j = np.tile(l, (1, q)).ravel()
+        nd['ok'] = ((np.repeat(eg, q, 1) >= 0) & (np.tile(eg, (1, q)) >= 0)).ravel()
         nd['ij'], nd['nf'] = (i + j * n)[nd['ok']], n
 
     def trova_lati(self, ncap=3):
@@ -255,19 +346,68 @@ class Albero:
                     if a != b:
                         W[:, a] *= (s_[dip] - s_[cap[b]]) / (s_[cap[a]] - s_[cap[b]])
             lati.append(dict(f=(p, q), dip=gd[v[dip]], cap=gd[v[cap]], W=W, grosso=True))
+        for l in lati:
+            n = len(l['dip'])
+            l['t'] = [np.concatenate(x) for x in zip(*[
+                (np.repeat(l['dip'][:, c], ncap), np.tile(l['cap'][:, c], n), l['W'].ravel()) for c in (0, 1)])]
+            l['dip'] = l['dip'].ravel(); l['c'] = np.zeros(2 * n)
+        return lati
+
+    def trova_facce(self):
+        """3D su griglia: nei nodi condivisi fra blocchi (facce e spigoli) restano
+        liberi quelli con indici pari; gli altri seguono l'interpolazione quadratica
+        prodotto. Raggruppati per insieme di blocchi che li toccano."""
+        m, p = self.mesh, self.mesh.passo
+        assert p == 4
+        I = m.ijk; nb = [g // p for g in m.griglia]
+        pos = {k: q for q, k in enumerate(self.foglie)}
+        q_el = np.array([pos[k] for k in self.di_el])
+        leaf = {}
+        for e, q in enumerate(q_el):
+            leaf[tuple(m.ijk[m.el[e, 0]] // p)] = q
+        gd = m.gdl.reshape(-1, 3); ui = self.u_imp.reshape(-1, 3)
+        gruppi = {}
+        L = {1: (.375, .75, -.125), 3: (-.125, .75, .375)}
+        for v in np.flatnonzero((I % 2 == 1).any(1)):
+            a = I[v]
+            blk = [[x // p] if x % p else [y for y in (x // p - 1, x // p) if 0 <= y < nb[d]]
+                   for d, x in enumerate(a)]
+            f = tuple(sorted(leaf[i, j, k] for i in blk[0] for j in blk[1] for k in blk[2]))
+            if len(f) > 1:
+                gruppi.setdefault(f, []).append(v)
+        lati = []
+        for f, vs in gruppi.items():
+            i, j, w, dip, c0 = [], [], [], [], []
+            for v in vs:
+                a = I[v]
+                op = [[(x, 1.)] if x % 2 == 0 else [(x // p * p + 2 * t, L[x % p][t]) for t in range(3)] for x in a]
+                M = [(m.num(np.array([x, y, z])), wx * wy * wz) for x, wx in op[0] for y, wy in op[1] for z, wz in op[2]]
+                for d in range(3):
+                    s = gd[v, d]
+                    if s < 0 or np.count_nonzero(gd[v] == s) > 1 or s == gd[-1, 2]:
+                        continue            # nodo imposto o gdl condiviso
+                    c = 0.
+                    for n, x in M:
+                        if gd[n, d] >= 0:
+                            i.append(s); j.append(gd[n, d]); w.append(x)
+                        else:
+                            c += x * ui[n, d]
+                    dip.append(s); c0.append(c)
+            if dip:
+                lati.append(dict(f=f, t=(np.array(i, int), np.array(j, int), np.array(w)),
+                                 dip=np.array(dip), c=np.array(c0), grosso=True))
         return lati
 
     def vincola(self, foglie):
         """Ricostruisce vincoli e parte simbolica per le foglie date (indici) e antenati."""
         nd_g = self.mesh.ndof
         i, j, w = [], [], []
-        dip = np.zeros(nd_g, bool)
+        dip = np.zeros(nd_g, bool); self.c0 = np.zeros(nd_g)   # u = C u + c0 lam
         for l in self.lati:
             if l['grosso']:
-                for c in (0, 1):
-                    r = l['dip'][:, c]; dip[r] = True
-                    i.append(np.repeat(r, l['W'].shape[1])); j.append(np.tile(l['cap'][:, c], len(r)))
-                    w.append(l['W'].ravel())
+                dip[l['dip']] = True; self.c0[l['dip']] = l['c']
+                for a, x in zip((i, j, w), l['t']):
+                    a.append(x)
         lib = np.flatnonzero(~dip)
         i.append(lib); j.append(lib); w.append(np.ones(len(lib)))
         self.C = sp.csr_matrix((np.concatenate(w), (np.concatenate(i), np.concatenate(j))), (nd_g, nd_g))
@@ -293,7 +433,7 @@ class Albero:
         dm = np.array([d_el[self.nodi[k]['e']].max() for k in self.foglie])
         f = set()
         for l in self.lati:
-            if l['grosso'] and max(dm[l['f'][0]], dm[l['f'][1]]) > soglia_d:
+            if l['grosso'] and dm[list(l['f'])].max() > soglia_d:
                 l['grosso'] = False; f.update(l['f'])
         if f:
             self.vincola(sorted(f))
@@ -313,7 +453,8 @@ class Albero:
         if not len(sporche):
             return
         el = np.concatenate([self.nodi[k]['e'] for k in sporche])
-        gp = (el[:, None] * 4 + np.arange(4)).ravel()
+        ng = self.mesh.B.shape[1]
+        gp = (el[:, None] * ng + np.arange(ng)).ravel()
         self.Dref[gp] = Dt[gp]
         K = rigidezze(self.mesh.B[el], self.mesh.w[el], Dt[gp])
         da_fare = np.zeros(len(self.nodi), bool); da_fare[sporche] = True
@@ -363,11 +504,12 @@ class Analisi:
                  soglia=0., foglia=64, tol=1e-5, soglia_lati=None):
         self.m, self.mat, self.fext, self.reaz, self.tol = mesh, mat, fext, reaz, tol
         self.u_imp = u_imp                  # vettore 2nn, per lam = 1
-        self.sol = (Albero(mesh, foglia, soglia, mat.E, soglia_lati is not None) if solutore == 'albero'
+        self.sol = (Albero(mesh, foglia, soglia, mat.E, soglia_lati is not None, u_imp) if solutore == 'albero'
                     else Completo(mesh, solutore))
         self.soglia_lati = soglia_lati
-        N = 4 * len(mesh.el)
-        self.A = np.repeat(mat.ammorbidimento(mesh.lch), 4)
+        self.ng, self.nv = mesh.B.shape[1:3]
+        N = self.ng * len(mesh.el)
+        self.A = np.repeat(mat.ammorbidimento(mesh.lch), self.ng)
         self.r = np.full(N, mat.ft); self.d = np.zeros(N)
         self.u = np.zeros(mesh.ndof); self.lam = 0.
         self.rif = np.linalg.norm(fext)
@@ -380,9 +522,9 @@ class Analisi:
         U = lam * self.u_imp
         lib = m.gdl >= 0
         U = np.where(lib, u[np.maximum(m.gdl, 0)], U)
-        eps = (m.B @ U[m.edof][:, None, :, None])[..., 0].reshape(-1, 3)
+        eps = (m.B @ U[m.edof][:, None, :, None])[..., 0].reshape(-1, self.nv)
         sig, r, d, Dt = self.mat.risposta(eps, self.r, self.A, secante=secante)
-        fe = ((sig.reshape(-1, 4, 1, 3) @ m.B)[:, :, 0] * m.w[:, :, None]).sum(1)
+        fe = ((sig.reshape(-1, self.ng, 1, self.nv) @ m.B)[:, :, 0] * m.w[:, :, None]).sum(1)
         F = np.bincount(m.edof.ravel(), fe.ravel(), len(m.gdl))
         R = self.fext - np.bincount(m.gdl[lib], F[lib], m.ndof)
         self.t['materiale'] += time.perf_counter() - t0
@@ -392,13 +534,15 @@ class Analisi:
         u = self.u.copy()
         if self.lam != 0 and self.hist and hasattr(self, 'du') and not secante:
             u = u + self.du * (lam - self.lam) / self.dl   # predittore
+        if getattr(self.sol, 'CT', None) is not None:
+            u = self.sol.C @ u + self.sol.c0 * lam
         best = prec = np.inf
         for it in range(maxit):
             R, r, d, Dt, F = self.forze(u, lam, secante)
             CT = getattr(self.sol, 'CT', None)
             e = np.linalg.norm(R if CT is None else CT @ R) / self.rif
             if e < self.tol and CT is not None:     # danno arrivato a un lato grosso?
-                if self.sol.apri_lati(d.reshape(-1, 4).max(1), self.soglia_lati):
+                if self.sol.apri_lati(d.reshape(-1, self.ng).max(1), self.soglia_lati):
                     e = np.linalg.norm(self.sol.CT @ R) / self.rif
                     best = prec = np.inf
             if e < self.tol:
@@ -407,7 +551,7 @@ class Analisi:
                     self.du, self.dl = u - self.u, dl
                 self.u, self.r, self.d, self.lam = u, r, d, lam
                 self.hist.append((lam, float(F @ self.reaz), it, time.perf_counter() - self.t0))
-                self.storia_d.append(d.reshape(-1, 4).max(1).astype(np.float32))
+                self.storia_d.append(d.reshape(-1, self.ng).max(1).astype(np.float32))
                 return True
             if not np.isfinite(e) or (it > 8 and e > 50 * best):
                 return False
@@ -500,3 +644,18 @@ def arco(ns=256, nr=16, Ri=1500., sp_=250., t=500., p=0.05, apertura=np.pi):
     ui = np.zeros(2 * nn); ui[2 * N[-1]] = 1.
     fr = np.zeros(lib.sum()); fr[:] = f[lib]
     return Mesh(xy, el, t, gdl), fr, ui, ui.copy()
+
+
+def pilastro(n=16, nz=None, L=1280., p=0.5, angolo=30., m=4):
+    """3D: pilastro tozzo a sezione quadrata L x L, base incastrata, testa rigida
+    a rotazione impedita spinta in orizzontale in direzione obliqua."""
+    nz = nz or n
+    M = Mesh3D(n, nz, L / n, m)
+    nn = len(M.xy); top, base = M.ijk[:, 2] == nz, M.ijk[:, 2] == 0
+    lib = np.ones((nn, 3), bool); lib[base] = False; lib[top] = False
+    gdl = np.full((nn, 3), -1); gdl[lib] = np.arange(lib.sum()); gdl[top, 2] = lib.sum()
+    M.imposta(gdl.ravel())
+    f = np.zeros(M.ndof); f[-1] = -p * L * L
+    ui = np.zeros((nn, 3)); a = np.radians(angolo)
+    ui[top, 0], ui[top, 1] = np.cos(a), np.sin(a)
+    return M, f, ui.ravel(), ui.ravel().copy()
