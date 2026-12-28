@@ -1,0 +1,23 @@
+pilastromedio 4 lin   gdl=376 its=29 tagli=0 sec=0 cambi=0 t=0.5 (fatt 0.3 mat 0.2) V=236.24 
+pilastromedio 4 q9    gdl=376 its=32 tagli=0 sec=0 cambi=0 t=0.3 (fatt 0.1 mat 0.1) V=221.39 
+pilastromedio 4 qbp   gdl=376 its=34 tagli=0 sec=0 cambi=10 t=0.6 (fatt 0.3 mat 0.2) V=219.41 
+pilastromedio 8 lin   gdl=2674 its=32 tagli=0 sec=0 cambi=0 t=3.8 (fatt 2.5 mat 1.0) V=219.22 
+pilastromedio 8 q9    gdl=2674 its=38 tagli=0 sec=0 cambi=0 t=2.8 (fatt 1.9 mat 0.6) V=219.90 
+pilastromedio 8 qbp   gdl=2674 its=34 tagli=0 sec=0 cambi=10 t=4.6 (fatt 2.9 mat 1.3) V=224.42 
+pilastromedio 12 lin   gdl=8620 its=56 tagli=0 sec=0 cambi=0 t=30.9 (fatt 22.6 mat 6.4) V=213.28 
+pilastromedio 12 q9    gdl=8620 its=54 tagli=0 sec=0 cambi=0 t=18.5 (fatt 14.6 mat 2.2) V=215.01 
+pilastromedio 12 qbp   gdl=8620 its=40 tagli=0 sec=0 cambi=10 t=18.3 (fatt 13.1 mat 3.7) V=213.81 
+pilastromedio 16 lin   gdl=19942 its=68 tagli=1 sec=0 cambi=0 t=88.2 (fatt 68.9 mat 13.9) V=214.13 
+arco 12 lin   gdl=4966 its=539 tagli=16 sec=0 cambi=0 t=13.4 (fatt 8.1 mat 3.0) V=-23.75 
+arco 12 q9    gdl=4966 its=416 tagli=7 sec=0 cambi=0 t=8.1 (fatt 4.9 mat 1.4) V=-23.72 
+arco 12 qbp   gdl=4966 its=373 tagli=7 sec=2 cambi=16 t=8.3 (fatt 4.9 mat 1.9) V=-23.72 
+arco 16 lin   gdl=8670 its=124 tagli=1 sec=0 cambi=0 t=5.2 (fatt 3.2 mat 1.1) V=-23.68 
+arco 16 q9    gdl=8670 its=533 tagli=7 sec=0 cambi=0 t=17.6 (fatt 11.2 mat 2.7) V=-23.70 
+arco 16 qbp   gdl=8670 its=127 tagli=1 sec=0 cambi=19 t=5.2 (fatt 3.2 mat 1.1) V=-23.69 
+arco 20 lin   gdl=13398 its=114 tagli=9 sec=0 cambi=0 t=6.8 (fatt 4.2 mat 1.3) V=-12.29 carico iniziale: non converge a 0.520
+arco 20 q9    gdl=13398 its=158 tagli=9 sec=0 cambi=0 t=7.9 (fatt 5.1 mat 1.1) V=-12.67 carico iniziale: non converge a 0.535
+pilastro 20 lin   gdl=25138 its=47 tagli=0 sec=0 cambi=0 t=88.7 (fatt 70.0 mat 13.1) V=397.34 
+pilastro 4 q9    gdl=226 its=20 tagli=0 sec=0 cambi=0 t=0.1 (fatt 0.1 mat 0.0) V=403.47 
+pilastro 6 q9    gdl=736 its=24 tagli=0 sec=0 cambi=0 t=0.4 (fatt 0.2 mat 0.1) V=397.60 
+pilastro 6 qbp   gdl=736 its=25 tagli=0 sec=0 cambi=9 t=1.0 (fatt 0.5 mat 0.4) V=398.68 
+pilastro 12 q9    gdl=5578 its=38 tagli=0 sec=0 cambi=0 t=6.6 (fatt 4.9 mat 1.1) V=393.90 

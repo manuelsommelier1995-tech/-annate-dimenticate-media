@@ -51,6 +51,17 @@ Richardson da mesh rade: valori in `risultati/frontiera.txt`.
 - **Fattorizzazione vecchia + GMRES**: circa 20 iterazioni interne per soluzione, più lento.
 - **Soglia > 0 sul cambio di tangente**: guadagno dentro il rumore di misura.
 
+## Tre idee provate da agenti (`prototipi/`, da lanciare con `PYTHONPATH=.` da qui)
+- **A, estrapolazione con danno**: bocciata. Non batte Richardson; estrapolare le fessure dà esiti incoerenti.
+- **B, elemento quadratico che commuta dove c'è danno (`qbp`)**: non batte in modo dimostrabile H27 classico. H27 è molto efficiente sul cubo (1,0-1,1 s, errore 0,41%), ma su un secondo caso 3D è peggio di H8.
+- **C, salto della storia di carico**: bocciata. Analisi limite conica (nota): stima rapida per eccesso del collasso, utile come controllo a parte.
+- Tolleranza di Newton 1e-3 invece di 1e-5: sul cubo dimezza le iterazioni, sul pannello aumenta l'errore.
+
+## Problema di fondo: le fessure non sono affidabili (`affidabilita.py`)
+- Danno L1 contro n=24 sul cubo: n=8 84%, n=16 35%.
+- Pannello n=64, cambiando solo il passo: taglio fino a 0,86%, danno 9-12%.
+- I riferimenti hanno errore proprio: cubo n=24 circa 0,7%, pannello n=128 1,15% rispetto a n=192. Classifiche sotto circa 1% NON significative (vale anche per le tabelle sopra e per Richardson).
+
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
@@ -60,6 +71,6 @@ Richardson da mesh rade: valori in `risultati/frontiera.txt`.
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
-1. Elemento grosso ma accurato (ordine più alto o mesh adattiva che parte rada): obiettivo sul pilastro errore < 0,5% in meno di 7,6 s.
-2. Misurare anche l'errore locale sulle fessure.
+1. Danno regolarizzato (non locale a gradiente o phase-field): verificare che le fessure convergano con mesh e passo. Prima di ogni altra accelerazione.
+2. Solo dopo, velocizzare quel modello; riferimenti da battere: H8 e H27 su mesh rade.
 3. Robustezza dell'arco, danno a compressione, confronto con prove sperimentali.

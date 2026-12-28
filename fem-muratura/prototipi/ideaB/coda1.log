@@ -1,0 +1,9 @@
+pannello 96 lin   gdl=18431 its=207 tagli=1 sec=0 cambi=0 t=26.6 (fatt 17.0 mat 5.3) V=83.38 sani=1.00
+pannello 128 lin   gdl=32767 its=301 tagli=5 sec=0 cambi=0 t=82.0 (fatt 55.3 mat 14.8) V=83.48 sani=1.00
+pannello 96 quad  gdl=18431 its=260 tagli=3 sec=0 cambi=0 t=43.8 (fatt 28.7 mat 8.6) V=80.09 sani=1.00
+pannello 128 quad  gdl=32767 its=363 tagli=4 sec=0 cambi=0 t=94.0 (fatt 63.4 mat 16.5) V=79.77 sani=1.00
+pannello 96 comm  gdl=18431 its=414 tagli=5 sec=0 cambi=62 t=59.9 (fatt 38.4 mat 12.3) V=83.62 sani=0.77
+pannello 48 lin   gdl=4607 its=171 tagli=1 sec=0 cambi=0 t=5.8 (fatt 3.5 mat 1.4) V=83.17 sani=1.00
+pannello 48 quad  gdl=4607 its=151 tagli=0 sec=0 cambi=0 t=6.0 (fatt 3.6 mat 1.5) V=81.59 sani=1.00
+pannello 48 comm  gdl=4607 its=235 tagli=2 sec=0 cambi=39 t=8.8 (fatt 5.3 mat 2.2) V=83.68 sani=0.69
+pannello 192 lin   gdl=73727 its=315 tagli=3 sec=0 cambi=0 t=210.0 (fatt 146.6 mat 35.3) V=82.81 sani=1.00
