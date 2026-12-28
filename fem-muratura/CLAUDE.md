@@ -85,7 +85,7 @@ Limiti di F: trazione duttile (può sovrastimare la sicurezza), 3D non a converg
 120 materiali per struttura (ft per zona, cov 0,5). Tabelle complete in `ideaG/esito.txt` (rigenerabili con `python esito.py parete facciata`).
 - **Fatto principale: il picco fragile vale circa metà dell'analisi limite** (mediana 0,54 parete, 0,51 facciata; fino a circa 0,3 in singoli casi). L'analisi limite con trazione duttile da sola NON è cautelativa.
 - **G vince sulla parete, non sulla facciata**: verdetto generale NON dimostrato. Sulla facciata cambia il modo di rottura fra un materiale e l'altro e il rapporto fragile/limite non è costante.
-- Restano 14 casi su 120 della facciata senza discesa del carico osservata: il picco lì è un minorante.
+- Restano 13 casi su 120 della facciata (3 della parete) senza discesa del carico osservata: il picco lì è un minorante.
 - Precedenti vicini: Zeng 2024 (tesi, multi-fedeltà per pareti in muratura), Benasciutti-Milani 2008/2010 (superfici di risposta), Vicente da Silva-Antão 2026 (meccanismi riusati). Letti solo i riassunti.
 
 ## Limiti
