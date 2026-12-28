@@ -65,6 +65,21 @@ Richardson da mesh rade: valori in `risultati/frontiera.txt`.
 - Pannello n=64, cambiando solo il passo: taglio fino a 0,86%, danno 9-12%.
 - I riferimenti hanno errore proprio: cubo n=24 circa 0,7%, pannello n=128 1,15% rispetto a n=192. Classifiche sotto circa 1% NON significative (vale anche per le tabelle sopra e per Richardson).
 
+## Secondo giro: idee D, E, F (`prototipi/`)
+- **D, fessure libere dalla mesh**: stabile su arco e pannello, ma cede in altri controlli (nu=0, ft bassa) e non è più veloce del FEM. Sospesa. Ha scoperto il difetto di Poisson.
+- **E, un danno per concio**: stabile, ma il merito è della regolarizzazione. Precedente: Bilby 1994. **Danno a gradiente standard** (`ideaE/conci.py`, tipo 'grad', nu=0) ricontrollato: n=32 contro 96 danno 4%, apertura 15%, taglio 2,3%; n=64 contro 96 danno 1%, apertura 4%; passo /4 identico. È il nuovo modello base (non validato con prove).
+- **F, biblioteca di meccanismi corretta**: analisi limite su pixel, senza mesh. Ogni meccanismo dà un limite superiore lineare nelle resistenze e si riusa per tutti i materiali; correzione incrociata. Stima il frattile 5% del moltiplicatore sismico di collasso.
+
+Ricontrollo di F (`verifiche/vf.py`, errore rms %, 6 analisi; ridge e lognormale = concorrenti più forti del Monte Carlo semplice):
+| Caso | F | lognormale | ridge |
+|---|---|---|---|
+| Facciata a zone, campioni nuovi | 3,3 | 5,4 | 4,7 |
+| Sezione a zone, campioni nuovi | 6,4 | 12,5 | 11,6 |
+| Facciata, resistenza variabile per pixel | 3,1 | 5,5 | 4,9 |
+| Sezione 0,25 m, variabile per pixel | 27 (fallisce) | - | - |
+
+Limiti di F: trazione duttile (può sovrastimare la sicurezza), 3D non a convergenza, solo limite superiore. Precedente più vicino da leggere per intero: Vicente da Silva e Antão 2026, doi 10.1680/jgele.25.00023.
+
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
@@ -74,7 +89,6 @@ Richardson da mesh rade: valori in `risultati/frontiera.txt`.
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
-0. Correggere il materiale (Poisson attivo solo a fessura chiusa) e rifare i riferimenti.
-1. Danno regolarizzato (non locale a gradiente o phase-field): verificare che le fessure convergano con mesh e passo. Prima di ogni altra accelerazione.
-2. Solo dopo, velocizzare quel modello; riferimenti da battere: H8 e H27 su mesh rade.
-3. Robustezza dell'arco, danno a compressione, confronto con prove sperimentali.
+1. **Idea G (ipotesi, da provare e verificare in letteratura)**: usare i meccanismi di F come stima rapida e correggerla con pochi calcoli a danno a gradiente, che contengono la fragilità. Prova: facciata piccola 2D, frattile 5% contro molti calcoli diretti a gradiente. Si scarta se non batte ridge/lognormale a pari costo.
+2. Correggere il materiale con nu>0 e validare il gradiente con prove sperimentali.
+3. Solo dopo: 3D.

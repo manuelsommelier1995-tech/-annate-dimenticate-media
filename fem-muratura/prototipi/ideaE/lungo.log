@@ -1,0 +1,6 @@
+conci 16 non converge 11.7375 V kN a 1.4,3,5,10,20 mm: [88.6, 108.2, 121.2, 138.0] t its 770 sec 1
+conci 32 non converge 7.6547 V kN a 1.4,3,5,10,20 mm: [86.5, 103.4, 116.3] t its 827 sec 0
+grad 16 non converge 10.7016 V kN a 1.4,3,5,10,20 mm: [85.6, 106.0, 119.4, 137.3] t its 1503 sec 3
+grad 32 non converge 4.9797 V kN a 1.4,3,5,10,20 mm: [82.7, 101.6] t its 798 sec 0
+banda 16  V kN a 1.4,3,5,10,20 mm: [91.4, 110.5, 123.7, 138.8, 153.2] t its 664 sec 0
+banda 32  V kN a 1.4,3,5,10,20 mm: [92.5, 109.1, 120.2, 134.1, 145.4] t its 537 sec 0

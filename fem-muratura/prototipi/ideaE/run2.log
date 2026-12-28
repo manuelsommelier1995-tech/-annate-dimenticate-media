@@ -1,0 +1,70 @@
+banda vs originale 8.104628079763643e-15
+grad  tangente err 2.1468771085695575e-10 its 40 tagli 0
+conci media tangente err 2.0625435479607907e-10 its 27 tagli 0
+conci quad tangente err 1.7260751770989412e-10 its 26 tagli 0
+conci 4 Gf=0.01955 picco=0.0976 coda=0.0000 its=403 tagli=1
+conci 8 Gf=0.01955 picco=0.0976 coda=0.0000 its=396 tagli=1
+conci 16 Gf=0.01955 picco=0.0976 coda=0.0000 its=384 tagli=1
+conci 32 Gf=0.01955 picco=0.0976 coda=0.0000 its=381 tagli=1
+grad A 0.06 Gf=0.02413 picco=0.0995 coda=0.0000 its=284 tagli=0
+grad A 0.072 Gf=0.01999 picco=0.0995 coda=0.0000 its=286 tagli=0
+grad A 0.085 Gf=0.01680 picco=0.0994 coda=0.0000 its=282 tagli=0
+conci V fin 85.26071368448001
+conci rif                          V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 3.7s its 48 gdl 8255 tagli 0 sec 0
+conci n=8 vs 64                    V max  8.40% fin +8.40% | danno  25% (8x8  25%) | apertura  62% (8x8  50%) | t 0.1s its 41 gdl 191 tagli 0 sec 0
+conci n=16 vs 64                   V max  3.86% fin +3.86% | danno  15% (8x8  15%) | apertura  33% (8x8  26%) | t 0.3s its 47 gdl 575 tagli 0 sec 0
+conci n=32 vs 64                   V max  1.42% fin +1.42% | danno   6% (8x8   6%) | apertura  12% (8x8   9%) | t 0.9s its 47 gdl 2111 tagli 0 sec 0
+conci 32 storta vs 64              V max  2.15% fin +2.15% | danno  16% (8x8  16%) | apertura  15% (8x8  11%) | t 0.9s its 45 gdl 2111 tagli 0 sec 0
+conci 64 storta vs 64              V max  0.53% fin +0.11% | danno   5% (8x8   5%) | apertura   5% (8x8   3%) | t 3.8s its 48 gdl 8255 tagli 0 sec 0
+conci 32 passo 0.1 vs .05          V max  0.66% fin -0.01% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 0.7s its 38 gdl 2111 tagli 0 sec 0
+conci 32 passo 0.025 vs .05        V max  0.02% fin -0.00% | danno   1% (8x8   1%) | apertura   0% (8x8   0%) | t 1.4s its 62 gdl 2111 tagli 0 sec 0
+conci 32 passo 0.0125 vs .05       V max  0.02% fin -0.00% | danno   1% (8x8   1%) | apertura   0% (8x8   0%) | t 2.2s its 94 gdl 2111 tagli 0 sec 0
+grad V fin 81.44324652703321
+grad rif                           V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 6.8s its 58 gdl 12416 tagli 0 sec 0
+grad n=8 vs 64                     V max 12.68% fin +12.68% | danno  29% (8x8  29%) | apertura  65% (8x8  51%) | t 0.1s its 45 gdl 208 tagli 0 sec 0
+grad n=16 vs 64                    V max  5.41% fin +5.12% | danno  11% (8x8  10%) | apertura  32% (8x8  25%) | t 0.4s its 56 gdl 800 tagli 0 sec 0
+grad n=32 vs 64                    V max  1.77% fin +1.49% | danno   3% (8x8   3%) | apertura  12% (8x8   9%) | t 1.5s its 57 gdl 3136 tagli 0 sec 0
+grad 32 storta vs 64               V max  2.06% fin +1.99% | danno   3% (8x8   3%) | apertura  15% (8x8  11%) | t 1.5s its 57 gdl 3136 tagli 0 sec 0
+grad 64 storta vs 64               V max  0.21% fin +0.21% | danno   1% (8x8   0%) | apertura   4% (8x8   2%) | t 6.7s its 58 gdl 12416 tagli 0 sec 0
+grad 32 passo 0.1 vs .05           V max  0.60% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 0.9s its 34 gdl 3136 tagli 0 sec 0
+grad 32 passo 0.025 vs .05         V max  0.01% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 2.4s its 89 gdl 3136 tagli 0 sec 0
+grad 32 passo 0.0125 vs .05        V max  0.01% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 4.1s its 145 gdl 3136 tagli 0 sec 0
+banda V fin 93.70748349239753
+banda rif                          V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 8.6s its 143 gdl 8191 tagli 2 sec 0
+banda n=8 vs 64                    V max  2.12% fin -1.85% | danno 119% (8x8 117%) | apertura 113% (8x8  69%) | t 0.1s its 45 gdl 127 tagli 0 sec 0
+banda n=16 vs 64                   V max  2.46% fin -2.46% | danno  67% (8x8  64%) | apertura  66% (8x8  36%) | t 0.3s its 68 gdl 511 tagli 0 sec 0
+banda n=32 vs 64                   V max  1.17% fin -1.17% | danno  70% (8x8  52%) | apertura 125% (8x8  75%) | t 1.3s its 88 gdl 2047 tagli 0 sec 0
+banda 32 storta vs 64              V max  2.80% fin -2.72% | danno  56% (8x8  43%) | apertura 114% (8x8  57%) | t 2.5s its 178 gdl 2047 tagli 5 sec 0
+banda 64 storta vs 64              V max  2.70% fin -0.52% | danno  33% (8x8  30%) | apertura  30% (8x8  10%) | t 5.7s its 98 gdl 8191 tagli 0 sec 0
+banda 32 passo 0.1 vs .05          V max  0.48% fin -0.10% | danno   3% (8x8   2%) | apertura   3% (8x8   2%) | t 1.0s its 71 gdl 2047 tagli 0 sec 0
+banda 32 passo 0.025 vs .05        V max  1.12% fin -0.45% | danno  41% (8x8  29%) | apertura  92% (8x8  58%) | t 2.0s its 135 gdl 2047 tagli 1 sec 0
+banda 32 passo 0.0125 vs .05       V max  1.06% fin -0.83% | danno  14% (8x8   9%) | apertura  37% (8x8  26%) | t 2.5s its 162 gdl 2047 tagli 0 sec 0
+ris/arco_banda_16_0.05_1.0_None.pkl carico iniziale 163 0.0
+banda None
+arco banda 4 vs 16 manca
+arco banda 8 vs 16 manca
+16 manca
+arco banda 8 passo 0.025 vs .05    V max  0.00% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 1.4s its 93 gdl 2718 tagli 0 sec 0
+arco banda 8 passo 0.0125 vs .05   V max  0.00% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 2.0s its 123 gdl 2718 tagli 0 sec 0
+grad [-23977.8424964  -23953.98266605 -23944.9563818  -23959.00233589]
+arco grad 4 vs 16                  V max  0.92% fin -0.92% | danno  24% (8x8  25%) | apertura  55% (8x8  48%) | t 0.3s its 37 gdl 1135 tagli 0 sec 0
+arco grad 8 vs 16                  V max  0.30% fin -0.30% | danno   8% (8x8   8%) | apertura  21% (8x8  12%) | t 1.3s its 47 gdl 4095 tagli 0 sec 0
+16                                 V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 6.3s its 52 gdl 15283 tagli 0 sec 0
+arco grad 8 passo 0.025 vs .05     V max  0.00% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 1.9s its 67 gdl 4095 tagli 0 sec 0
+arco grad 8 passo 0.0125 vs .05    V max  0.00% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 2.7s its 93 gdl 4095 tagli 0 sec 0
+conci [-24039.38664582 -23988.32402141 -23924.16330696 -23794.18802147]
+arco conci 4 vs 16                 V max  0.43% fin -0.43% | danno  33% (8x8  33%) | apertura  48% (8x8  47%) | t 0.2s its 31 gdl 814 tagli 0 sec 0
+arco conci 8 vs 16                 V max  0.13% fin -0.13% | danno  17% (8x8  17%) | apertura  11% (8x8   9%) | t 0.6s its 32 gdl 2782 tagli 0 sec 0
+16                                 V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 2.7s its 34 gdl 10230 tagli 0 sec 0
+arco conci 8 passo 0.025 vs .05    V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 1.0s its 51 gdl 2782 tagli 0 sec 0
+arco conci 8 passo 0.0125 vs .05   V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 1.9s its 90 gdl 2782 tagli 0 sec 0
+conci perturb 1%: danno L1 ['11%', '5%', '6%', '7%', '9%'] apertura ['19%', '15%', '14%', '18%', '19%'] V fin ['+0.1%', '+0.1%', '+0.1%', '+0.0%', '+0.0%']
+grad perturb 1%: danno L1 ['1%', '1%', '1%', '1%', '1%'] apertura ['1%', '2%', '2%', '2%', '1%'] V fin ['+0.1%', '+0.0%', '+0.0%', '-0.0%', '-0.0%']
+banda perturb 1%: danno L1 ['35%', '42%', '37%', '40%', '39%'] apertura ['83%', '86%', '82%', '85%', '81%'] V fin ['-0.2%', '-0.4%', '-0.3%', '-0.4%', '-0.3%']
+pose: V fin [86.5 86.4 87.5 86.7 86.6 87.2 87.8 86.6 87.1 87.4 86.6 86.7] media 86.93 cv 0.5%
+posa singola vs media: danno 18% apertura 35%, tempo tot 15s
+stessa posa, 32 vs 64: danno 8% apertura 29%
+media pose 32 vs 64                V max  1.46% fin +1.28% | danno   6% (8x8   6%) | apertura   8% (8x8   7%) | t 15.3s its 64 gdl 2113 tagli 0 sec 0
+6 pose vs altre 6                  V max  0.62% fin -0.24% | danno   9% (8x8   6%) | apertura  15% (8x8   9%) | t 8.3s its 64 gdl 2113 tagli 0 sec 0
+media pose 32 storta vs 64         V max  2.22% fin +1.63% | danno  18% (8x8  18%) | apertura  17% (8x8  13%) | t 15.6s its 52 gdl 2113 tagli 0 sec 0
+FINE

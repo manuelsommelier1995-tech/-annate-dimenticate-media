@@ -1,0 +1,26 @@
+ris/arco_banda_16_0.05_1.0_None.pkl carico iniziale 179 0.0
+banda None
+arco banda 4 vs 16 manca
+arco banda 8 vs 16 manca
+16 manca
+arco banda 8 passo 0.025 vs .05    V max  0.00% fin -0.00% | danno   1% (8x8   0%) | apertura   1% (8x8   1%) | t 1.8s its 120 gdl 2718 tagli 1 sec 0
+arco banda 8 passo 0.0125 vs .05   V max  0.00% fin -0.00% | danno   1% (8x8   0%) | apertura   1% (8x8   1%) | t 2.0s its 124 gdl 2718 tagli 0 sec 0
+grad [-23999.81462432 -23972.76885404 -23962.13425359 -23993.74293398]
+arco grad 4 vs 16                  V max  0.97% fin -0.97% | danno  26% (8x8  27%) | apertura  58% (8x8  51%) | t 0.3s its 37 gdl 1135 tagli 0 sec 0
+arco grad 8 vs 16                  V max  0.34% fin -0.34% | danno   9% (8x8   9%) | apertura  24% (8x8  14%) | t 1.3s its 48 gdl 4095 tagli 0 sec 0
+16                                 V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 6.2s its 52 gdl 15283 tagli 0 sec 0
+arco grad 8 passo 0.025 vs .05     V max  0.00% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 1.9s its 71 gdl 4095 tagli 0 sec 0
+arco grad 8 passo 0.0125 vs .05    V max  0.00% fin -0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 2.6s its 92 gdl 4095 tagli 0 sec 0
+ris/arco_conci_16_0.05_1.0_None.pkl carico iniziale 240 0.0
+conci None
+ris/arco_conci_4_0.05_1.0_None.pkl carico iniziale 243 0.0
+arco conci 4 vs 16 manca
+ris/arco_conci_8_0.05_1.0_None.pkl carico iniziale 240 0.0
+arco conci 8 vs 16 manca
+16 manca
+ris/arco_conci_8_0.025_1.0_None.pkl carico iniziale 240 0.0
+ris/arco_conci_8_0.05_1.0_None.pkl carico iniziale 240 0.0
+arco conci 8 passo 0.025 vs .05 manca
+ris/arco_conci_8_0.0125_1.0_None.pkl carico iniziale 240 0.0
+ris/arco_conci_8_0.05_1.0_None.pkl carico iniziale 240 0.0
+arco conci 8 passo 0.0125 vs .05 manca

@@ -1,0 +1,18 @@
+conci 84.7150495748758
+conci 16 vs 128                    V max  4.53% fin +4.53% | danno  17% (8x8  17%) | apertura  38% (8x8  29%) | t 0.3s its 47 gdl 575 tagli 0 sec 0
+conci 24 vs 128                    V max  2.96% fin +2.96% | danno  12% (8x8  12%) | apertura  27% (8x8  20%) | t 0.6s its 48 gdl 1215 tagli 0 sec 0
+conci 32 vs 128                    V max  2.07% fin +2.07% | danno   7% (8x8   7%) | apertura  18% (8x8  14%) | t 0.9s its 47 gdl 2111 tagli 0 sec 0
+conci 40 vs 128                    V max  1.50% fin +1.50% | danno   5% (8x8   5%) | apertura  13% (8x8  11%) | t 1.4s its 47 gdl 3263 tagli 0 sec 0
+conci 48 vs 128                    V max  1.11% fin +1.11% | danno   3% (8x8   3%) | apertura  10% (8x8   8%) | t 2.0s its 47 gdl 4671 tagli 0 sec 0
+conci 64 vs 128                    V max  0.64% fin +0.64% | danno   1% (8x8   1%) | apertura   6% (8x8   5%) | t 3.7s its 48 gdl 8255 tagli 0 sec 0
+conci 128 vs 128                   V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 16.5s its 48 gdl 32831 tagli 0 sec 0
+conci 64 storta vs 128             V max  0.75% fin +0.75% | danno   6% (8x8   6%) | apertura   7% (8x8   5%) | t 3.8s its 48 gdl 8255 tagli 0 sec 0
+grad 81.01681454035746
+grad 16 vs 128                     V max  6.20% fin +5.67% | danno  12% (8x8  11%) | apertura  37% (8x8  28%) | t 0.4s its 56 gdl 800 tagli 0 sec 0
+grad 24 vs 128                     V max  3.76% fin +3.18% | danno   6% (8x8   6%) | apertura  25% (8x8  18%) | t 1.1s its 56 gdl 1776 tagli 0 sec 0
+grad 32 vs 128                     V max  2.53% fin +2.02% | danno   4% (8x8   4%) | apertura  17% (8x8  12%) | t 1.5s its 57 gdl 3136 tagli 0 sec 0
+grad 40 vs 128                     V max  1.80% fin +1.38% | danno   3% (8x8   3%) | apertura  13% (8x8   9%) | t 2.5s its 58 gdl 4880 tagli 0 sec 0
+grad 48 vs 128                     V max  1.32% fin +0.98% | danno   2% (8x8   2%) | apertura   9% (8x8   6%) | t 3.5s its 57 gdl 7008 tagli 0 sec 0
+grad 64 vs 128                     V max  0.75% fin +0.53% | danno   1% (8x8   1%) | apertura   5% (8x8   3%) | t 6.8s its 58 gdl 12416 tagli 0 sec 0
+grad 128 vs 128                    V max  0.00% fin +0.00% | danno   0% (8x8   0%) | apertura   0% (8x8   0%) | t 31.7s its 59 gdl 49408 tagli 0 sec 0
+grad 64 storta vs 128              V max  0.76% fin +0.73% | danno   1% (8x8   1%) | apertura   6% (8x8   4%) | t 6.7s its 58 gdl 12416 tagli 0 sec 0
