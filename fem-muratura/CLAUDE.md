@@ -4,6 +4,9 @@ Obiettivo: metodo FEM non lineare più leggero per murature storiche, a parità 
 
 Codice riscritto da zero: non deriva dal precedente `pannello_adattivo.py`, i materiali sono altri e i risultati non sono confrontabili numero per numero.
 
+## ATTENZIONE: difetto nel materiale (`difetto_poisson.py`)
+Con nu=0,2 l'apertura di una fessura annulla la compressione parallela (da -1,5 a 0 MPa con 0,05 mm): lo split sulle tensioni effettive trascina il termine di Poisson anche a fessura aperta. Sul pannello n=32 il taglio a 5 mm è 91 kN contro 120 con nu=0. Tutti i valori ottenuti finora dopo la fessurazione (nu=0,2) vanno rifatti dopo la correzione.
+
 ## File
 - `fem_muratura.py`: materiale, mesh (`pannello`, `arco`, `pilastro` 3D), solutori, `Analisi(...).run(lam_max, dl)`
 - `test_fem.py`: tangente numerica, energia di frattura, confronto fra solutori, lati grossi
@@ -71,6 +74,7 @@ Richardson da mesh rade: valori in `risultati/frontiera.txt`.
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
+0. Correggere il materiale (Poisson attivo solo a fessura chiusa) e rifare i riferimenti.
 1. Danno regolarizzato (non locale a gradiente o phase-field): verificare che le fessure convergano con mesh e passo. Prima di ogni altra accelerazione.
 2. Solo dopo, velocizzare quel modello; riferimenti da battere: H8 e H27 su mesh rade.
 3. Robustezza dell'arco, danno a compressione, confronto con prove sperimentali.
