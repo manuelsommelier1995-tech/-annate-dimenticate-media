@@ -1,0 +1,5 @@
+curve/*
+!curve/crollo_bassa_.02_n=32.npz
+!curve/crollo_alta_.02.npz
+!curve/J4J5_.02.npz
+__pycache__/

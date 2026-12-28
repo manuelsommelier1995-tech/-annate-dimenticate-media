@@ -88,15 +88,30 @@ Limiti di F: trazione duttile (può sovrastimare la sicurezza), 3D non a converg
 - Restano 13 casi su 120 della facciata (3 della parete) senza discesa del carico osservata: il picco lì è un minorante.
 - Precedenti vicini: Zeng 2024 (tesi, multi-fedeltà per pareti in muratura), Benasciutti-Milani 2008/2010 (superfici di risposta), Vicente da Silva-Antão 2026 (meccanismi riusati). Letti solo i riassunti.
 
+## Confronto con prove reali (`prova_reale/`, grafico `confronto.png`)
+Fonte: tesi Gatta (Sapienza), sez. 2.2.2, tab. 4.4, 5.4, 5.5; originali Raijmakers-Vermeltfoort 1992 e Anthoine et al. 1995 NON letti. E, ft, fc presi dalla tesi (scelti la' anche per i suoi modelli, quindi previsione solo in parte cieca); Gf non riportata: provata 0,01-0,05 N/mm. Curve lette a occhio, circa 2 kN.
+Aggiunto lo schiacciamento (`parete.py`, tangente verificata con `controllo_legge.py`).
+| Parete | Prova, kN | Modello, kN | Formula a mano |
+|---|---|---|---|
+| Ispra bassa, carico verticale costante | 83 | 90 (79-98 con Gf) | 85 (taglio diagonale) |
+| Ispra alta, carico verticale costante | 72 | 67 | 67 (pressoflessione) |
+| Eindhoven J4D/J5D, altezza bloccata, 0,3 MPa | 51-53 | 150 e sale | - |
+| Eindhoven J6D, 1,21 MPa | 72 | 161 e sale | - |
+| Eindhoven J7D, 2,12 MPa | 98 | 148 e sale | - |
+- **Regge** fino al primo picco con carico verticale costante; mesh ininfluente su quel picco (n 24 e 32). Non batte le formule a mano su pareti semplici.
+- **Fallisce** con dilatazione impedita e dopo il picco: la forza risale (bassa: 73 a 86 kN, prova giu' a circa 50). Reazione verticale J4D: modello 288, prova circa 100-110 kN. Ne' ft ne' E ne' Gc dimezzati/aggiunti risolvono. Ipotesi, NON provata: manca lo scorrimento con attrito lungo giunti e fessure.
+- **Arresto del solutore diverso da crollo**: senza rigidezza residua (`eta=1e-4`) la parete alta si fermava a 58-60 kN per motivi numerici. `ideaG/spinta.py` NON ha rigidezza residua ne' schiacciamento: i picchi di G vanno ricontrollati, a partire dai casi 'stop'.
+- `crollo.py`: arco di lunghezza, poi danno ritardato per attraversare le rotture improvvise.
+
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
-- Materiali non calibrati; manca lo schiacciamento; solo carico monotono; albero in Python.
+- Materiali non calibrati; schiacciamento solo in `prova_reale/`; manca lo scorrimento con attrito; solo carico monotono; albero in Python.
 - Nessuna novità dimostrata: condensazione adattiva (Llau 2015, Mezher 2022), rifattorizzazione parziale e riduzione delle interfacce sono note.
 
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
-1. Prevedere la fragilità invece di supporla costante: es. analisi limite con ft ridotta, o meccanismi presi dai calcoli a gradiente. Provare PRIMA su facciata, poi su una terza geometria mai vista.
-2. Validare `spinta.py` con una prova sperimentale pubblicata su parete.
-3. Leggere per intero i tre precedenti sopra. Solo dopo: 3D.
+1. Aggiungere lo scorrimento con attrito e rifare le cinque pareti senza cambiare gli altri parametri. Si accetta solo se migliora Eindhoven senza peggiorare Ispra.
+2. Rifare i picchi di G con rigidezza residua.
+3. Solo dopo: prevedere la fragilita' caso per caso, terza geometria, 3D. Leggere per intero i precedenti citati.
