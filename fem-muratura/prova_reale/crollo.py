@@ -15,9 +15,11 @@ class Crollo(Arco):
             if np.abs(s.d - d0).max() < 2e-3: break
         return s.hist[-1][1] / 1e3, k + 1
 if __name__ == '__main__':
-    c, Gf = sys.argv[1], float(sys.argv[2]); o = dict(n=24, lun=40., kft=1., eta=1e-4, tol=1e-3, du=.1, tmax=50.); o.update(a.split('=') for a in sys.argv[3:]); o = {k: float(v) for k, v in o.items()}
+    c, Gf = sys.argv[1], float(sys.argv[2]); o = dict(n=24, lun=40., kft=1., eta=1e-4, tol=1e-3, du=.1, tmax=50., mu=0., c=.25); o.update(a.split('=') for a in sys.argv[3:]); o = {k: float(v) for k, v in o.items()}
     d, Fe, ue, um = CASI[c]; d = dict(d); d['ft'] *= o['kft']; t0 = time.time()
-    S = Crollo(Gf=Gf, n=int(o['n']), lun=o['lun'], **d); S.mat.eta, S.tol = o['eta'], o['tol']; q = S.segui(um, um / 80, 25); a = q[-1]; f1 = S.fine; C = [a[:2]]
+    S = Crollo(Gf=Gf, n=int(o['n']), lun=o['lun'], **d); S.mat.eta, S.tol = o['eta'], o['tol']
+    if o['mu']: S.attrito(o['mu'], o['c'])
+    q = S.segui(um, um / 80, 25); a = q[-1]; f1 = S.fine; C = [a[:2]]
     l = S.lam; f2 = 'fine'
     while l < um and f1 != 'fine':
         l += o['du']; x = S.rilassa(l)
@@ -25,5 +27,5 @@ if __name__ == '__main__':
         C.append((l, x[0]))
         if time.time() - t0 > o['tmax']: f2 = 'tempo'; break
     C = np.array(C); i = np.argmax(np.r_[q[:, 1], C[:, 1]]); T = np.r_[q[:, :2], C]
-    print('%-6s Gf %.3f %s | arresto statico %.0f kN a %.2f mm (%s) | max %.0f kN a %.2f mm (prova %.0f a %.0f) | poi: %s | %s %.0fs' % (c, Gf, ' '.join(sys.argv[3:]), a[1], a[0], f1, T[i, 1], T[i, 0], Fe, ue, ' '.join('%.1fmm:%.0f' % tuple(x) for x in C[::max(1, len(C) // 10)]), f2, time.time() - t0), flush=True)
+    print('%-6s Gf %.3f %s | arresto statico %.0f kN a %.2f mm (%s) | max %.0f kN a %.2f mm (prova %.0f a %.0f) | poi: %s | V finale %.0f | %s %.0fs' % (c, Gf, ' '.join(sys.argv[3:]), a[1], a[0], f1, T[i, 1], T[i, 0], Fe, ue, ' '.join('%.1fmm:%.0f' % tuple(x) for x in C[::max(1, len(C) // 10)]), S.V[-1][1], f2, time.time() - t0), flush=True)
     np.savez('curve/crollo_%s.npz' % '_'.join([c, *sys.argv[2:]]), q=T, d=S.d, x=S.xgp)

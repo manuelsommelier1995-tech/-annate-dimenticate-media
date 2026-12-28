@@ -99,19 +99,36 @@ Aggiunto lo schiacciamento (`parete.py`, tangente verificata con `controllo_legg
 | Eindhoven J6D, 1,21 MPa | 72 | 161 e sale | - |
 | Eindhoven J7D, 2,12 MPa | 98 | 148 e sale | - |
 - **Regge** fino al primo picco con carico verticale costante; mesh ininfluente su quel picco (n 24 e 32). Non batte le formule a mano su pareti semplici.
-- **Fallisce** con dilatazione impedita e dopo il picco: la forza risale (bassa: 73 a 86 kN, prova giu' a circa 50). Reazione verticale J4D: modello 288, prova circa 100-110 kN. Ne' ft ne' E ne' Gc dimezzati/aggiunti risolvono. Ipotesi, NON provata: manca lo scorrimento con attrito lungo giunti e fessure.
-- **Arresto del solutore diverso da crollo**: senza rigidezza residua (`eta=1e-4`) la parete alta si fermava a 58-60 kN per motivi numerici. `ideaG/spinta.py` NON ha rigidezza residua ne' schiacciamento: i picchi di G vanno ricontrollati, a partire dai casi 'stop'.
+- **Fallisce** con dilatazione impedita e dopo il picco: la forza risale (bassa: 73 a 86 kN, prova giu' a circa 50). Reazione verticale J4D: modello 288, prova circa 100-110 kN. Ne' ft ne' E ne' Gc dimezzati/aggiunti risolvono. Ipotesi dell'attrito: vedi sotto, spiega solo una parte.
+- **Arresto del solutore diverso da crollo**: senza rigidezza residua (`eta=1e-4`) la parete alta si fermava a 58-60 kN per motivi numerici. `ideaG/spinta.py` NON ha rigidezza residua ne' schiacciamento: ricontrollo fatto (`ideaG/ricontrollo.py`, 94 casi, eta=1e-4): variazione mediana 0,1-0,4%, oltre 5% solo in 4 casi della facciata (max +23%); rapporto fragile/limite invariato (0,46-0,58 nei gruppi). Resta senza attrito e senza schiacciamento.
 - `crollo.py`: arco di lunghezza, poi danno ritardato per attraversare le rotture improvvise.
+
+## Scorrimento con attrito (`parete.py`, `lento.py`, grafico `attrito.png`)
+Sui giunti orizzontali: |t| <= c(1-d) + mu*N, senza dilatanza, ritorno implicito, tangenti verificate. `lento.py` sostituisce l'arco di lunghezza: spostamento imposto, danno e scorrimento ritardati e fatti assestare a ogni passo; attraversa le rotture in 2-50 s; piu' giri o mesh n=36 cambiano il massimo di circa 1-2 kN.
+mu=0,58 e c=0,25 MPa fissati PRIMA (valori generici da letteratura, non delle singole pareti). mu=0,4 e' scelto DOPO: indizio, non validazione.
+Massimo, kN (su tutto lo spostamento della prova; a Eindhoven spesso e' a fine corsa, non un vero picco):
+| Parete | Prova | Senza attrito | mu 0,58 | mu 0,4 |
+|---|---|---|---|---|
+| J4D/J5D | 51-53 | 150 | 114 | 58 |
+| J6D | 72 | 161 | 157 | 92 |
+| J7D | 98 | 148 | 149 | 105 |
+| Ispra bassa | 83 | 89 | 91 | 82 |
+| Ispra alta | 72 | 67 | 67 | 66 |
+- **Criterio dichiarato**: Ispra non peggiora in modo sostanziale, Eindhoven migliora ma resta sbagliata con mu=0,58. L'attrito e' tenuto come opzione, NON basta.
+- Con mu=0,4 la bassa dopo la rottura resta a 50-56 kN (prova circa 50). Ma J4D ha forma sbagliata: scende a 20 kN a 1,6 mm, prova 51. Scarto medio sulla curva 15-30% a Eindhoven. Alta: cede a 10,8 mm, la prova no.
+- Il calo della resistenza a compressione (Gc=5, valore non da fonte) conta quando il carico e' alto: J7D 149 -> 112, con discesa vera dopo il picco.
+- Nessuna combinazione provata riproduce tutte e tre le Eindhoven.
 
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
-- Materiali non calibrati; schiacciamento solo in `prova_reale/`; manca lo scorrimento con attrito; solo carico monotono; albero in Python.
+- Materiali non calibrati; schiacciamento e attrito solo in `prova_reale/`; solo carico monotono; albero in Python.
 - Nessuna novità dimostrata: condensazione adattiva (Llau 2015, Mezher 2022), rifattorizzazione parziale e riduzione delle interfacce sono note.
 
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
-1. Aggiungere lo scorrimento con attrito e rifare le cinque pareti senza cambiare gli altri parametri. Si accetta solo se migliora Eindhoven senza peggiorare Ispra.
-2. Rifare i picchi di G con rigidezza residua.
-3. Solo dopo: prevedere la fragilita' caso per caso, terza geometria, 3D. Leggere per intero i precedenti citati.
+1. Trovare i parametri misurati dei giunti (c, mu, Gc) nelle fonti originali: Raijmakers-Vermeltfoort 1992, Lourenco 1996, Magenes-Calvi 1997. Senza questi non tarare oltre.
+2. Previsione DAVVERO alla cieca su una parete mai usata, parametri fissati prima.
+3. Portare attrito e schiacciamento su facciata e parete con finestre (carico verticale quasi costante, come Ispra).
+4. Solo dopo: fragilita' caso per caso, terza geometria, 3D.

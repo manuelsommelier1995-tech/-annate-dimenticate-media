@@ -102,6 +102,8 @@ class Modello:
             K[:,:8,8:] = np.einsum('eka,kb->eab', ae, s.N)
             be = (ds1*(s1g>0)[:,None]).reshape(ne,4,1,3) @ m.B
             K[:,8:,:8] = -np.einsum('ka,ekb->eab', s.N, be[:,:,0]*m.w[:,:,None])*s.k
+            if getattr(mat,'dsr',None) is not None:          # s1 dipende da r tramite lo scorrimento (prova_reale)
+                K[:,8:,8:] -= np.einsum('ka,ek,kb->eab', s.N, (mat.dsr*cg*(s1g>0)).reshape(ne,4)*m.w, s.N)*s.k
             q = np.maximum(s1g,0).reshape(ne,4)*m.w
             R2e = q @ s.N - (s.Mg @ sb[m.el][:,:,None])[...,0]
             R2 = np.bincount(m.el.ravel(), R2e.ravel(), s.ng)*s.k; Ke = K

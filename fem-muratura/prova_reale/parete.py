@@ -31,6 +31,41 @@ def legge(eps, r, A, mat, ft):
         Ds[k] += -(dm[:, None, None] * Pm) @ mat.D + ((car * ddm)[:, None, None] * o(sm, m2)) @ mat.D      # drm = -m2:ds
         sig = sig.copy(); sig[k] -= dm[:, None] * sm
     return sig, d, sp, Ds, dd, s1, ds1
+_senza = legge
+def legge(eps, r, A, mat, ft):
+    """scorrimento lungo i giunti orizzontali: |txy| <= c (1-d) + mu <-sy>, senza dilatanza; coesione persa con la fessura"""
+    mu = getattr(mat, 'mu', None)
+    if mu is None: mat.dsr = None; return _senza(eps, r, A, mat, ft)
+    hv = getattr(mat, 'hv', 0.); E3 = np.array([0., 0., 1.]); N = len(eps)
+    def f(g, k=slice(None)):
+        kr = mat.rc; m0 = getattr(mat, 'r0', None)
+        if not isinstance(k, slice):                        # sottoinsieme dei punti
+            mat.rc = kr[k]
+            if m0 is not None: mat.r0 = m0[k]
+        o = _senza(eps[k] - g[:, None] * E3, r[k], A[k], mat, ft[k]); rn = getattr(mat, 'rn', None); mat.rc = kr
+        if m0 is not None: mat.r0 = m0
+        t, sy = o[0][:, 2], o[0][:, 1]; q = np.where(t >= 0, 1., -1.)
+        F = q * t - mat.c * (1 - o[1]) - mu * np.maximum(-sy, 0) - hv * q * (g - mat.gp[k])
+        n = q[:, None] * E3 + mu * (sy < 0)[:, None] * np.array([0., 1., 0.])       # dF/dsig
+        return F, n, o, rn
+    g = mat.gp.copy(); F, n, o, rn = f(g); k = np.flatnonzero(F > 1e-9)
+    if len(k):
+        a = g[k].copy(); b = eps[k, 2].copy(); x = a.copy(); Fk, nk, ok = F[k], n[k], [y[k] for y in o]      # F(a)>0, F(b)<=0 (taglio nullo)
+        for it in range(40):
+            dF = -np.einsum('ij,ij->i', nk, ok[3][:, :, 2]) - hv * np.where(ok[0][:, 2] >= 0, 1., -1.); y = np.where(np.abs(dF) > 1e-9, x - Fk / np.where(dF == 0, 1, dF), np.inf)
+            lo, hi = np.minimum(a, b), np.maximum(a, b); x = np.where((y >= lo) & (y <= hi), y, .5 * (a + b))
+            Fk, nk, ok, _ = f(x, k); p = Fk > 0; a = np.where(p, x, a); b = np.where(p, b, x)
+            if np.abs(Fk).max() < 1e-9: break
+        g[k] = x; F, n, o, rn = f(g)
+    mat.gn = g; mat.rn = rn; sig, d, sp, Ds, dd, s1, ds1 = o; mat.dsr = None
+    if len(k):
+        H = np.einsum('ij,ij->i', n[k], Ds[k][:, :, 2]) + hv * np.where(sig[k][:, 2] >= 0, 1., -1.); H = np.where(np.abs(H) < 1e-6 * mat.E, 1e-6 * mat.E, H)
+        ge = np.einsum('ij,ijl->il', n[k], Ds[k]) / H[:, None]                                       # dg/deps
+        gr = dd[k] * (mat.c - np.einsum('ij,ij->i', n[k], sp[k])) / H                                # dg/dr (d cresce: coesione cala)
+        Dg = Ds[k][:, :, 2].copy(); Ds = Ds.copy(); sp = sp.copy(); ds1 = np.array(ds1); s3 = ds1[k][:, 2].copy()
+        Ds[k] -= Dg[:, :, None] * ge[:, None]; sp[k] += Dg * np.where(dd[k] > 0, gr / np.where(dd[k] > 0, dd[k], 1), 0)[:, None]
+        mat.dsr = np.zeros(N); mat.dsr[k] = -s3 * gr; ds1[k] -= s3[:, None] * ge
+    return sig, d, sp, Ds, dd, s1, ds1
 conci.legge = legge
 
 class Parete(Modello):
@@ -39,7 +74,9 @@ class Parete(Modello):
         if o:
             s.V.append((lam, -(s.F @ s.vert) / 1e3))
             if s.mat.fc is not None: s.mat.rc = s.mat.rn.copy()
+            if getattr(s.mat, 'mu', None) is not None: s.mat.gp = s.mat.gn.copy()
         return o
+    def attrito(s, mu, c): s.mat.mu, s.mat.c, s.mat.gp = mu, c, np.zeros(s.ngp)
     def valuta(s, *a):
         o = super().valuta(*a); s.F = o[4]; return o
     def __init__(s, E, ft, Gf, p, L=990., H=1000., t=100., n=32, lun=None, KL=5.2, fc=None, Gc=None, libera=False):

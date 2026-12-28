@@ -5,11 +5,11 @@ class Arco(Parete):
     def newton(s, u, sb, lam, v, maxit=18):
         best = np.inf; s.errs = []
         for it in range(maxit):
-            R, R2, r, d, F, K = s.valuta(u, sb, lam); rn = None if s.mat.fc is None else s.mat.rn.copy()
+            R, R2, r, d, F, K = s.valuta(u, sb, lam); rn = None if s.mat.fc is None else s.mat.rn.copy(); gn = getattr(s.mat, 'gn', None)
             gw = v[2] - v[0] @ (np.r_[u, lam * s.cl] - v[1])
             e = max(np.linalg.norm(R) / s.rif, np.linalg.norm(R2) / (s.k * s.mat.ft * s.w.sum()) * np.sqrt(s.ng) * .1, abs(gw) / v[2])
             s.errs.append((round(float(np.log10(e)), 1), int(((r > s.r) & (d > .0)).sum())))
-            if e < s.tol: s.it = it; s.mat.rn = rn; return u, sb, lam, r, d, F
+            if e < s.tol: s.it = it; s.mat.rn = rn; s.mat.gn = gn; return u, sb, lam, r, d, F
             if not np.isfinite(e) or (it > 7 and e > 20 * best): return None
             best = min(best, e); s.its += 1; h = 1e-7
             Km = K(); Km.sort_indices(); Rh, R2h = s.valuta(u, sb, lam + h)[:2]
@@ -34,6 +34,7 @@ class Arco(Parete):
                 continue
             du, db, dl = o[0] - s.u, o[1] - s.sb, o[2] - s.lam; s.u, s.sb, s.lam, s.r, s.d = o[:5]
             if s.mat.fc: s.mat.rc = s.mat.rn.copy()
+            if getattr(s.mat, 'mu', None) is not None: s.mat.gp = s.mat.gn.copy()
             C.append((s.lam, o[5] @ s.reaz / 1e3, -(o[5] @ s.vert) / 1e3, s.it)); ds *= 1.5 if s.it <= 4 else 1. if s.it <= 7 else .6; ds = min(ds, 4 * rif)
         return np.array(C)
 if __name__ == '__main__':
