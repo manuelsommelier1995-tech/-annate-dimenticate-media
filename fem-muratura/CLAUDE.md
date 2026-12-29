@@ -105,7 +105,7 @@ Aggiunto lo schiacciamento (`parete.py`, tangente verificata con `controllo_legg
 
 ## Scorrimento con attrito (`parete.py`, `lento.py`, grafico `attrito.png`)
 Sui giunti orizzontali: |t| <= c(1-d) + mu*N, senza dilatanza, ritorno implicito, tangenti verificate. `lento.py` sostituisce l'arco di lunghezza: spostamento imposto, danno e scorrimento ritardati e fatti assestare a ogni passo; attraversa le rotture in 2-50 s; piu' giri o mesh n=36 cambiano il massimo di circa 1-2 kN.
-mu=0,58 e c=0,25 MPa fissati PRIMA (valori generici da letteratura, non delle singole pareti). mu=0,4 e' scelto DOPO: indizio, non validazione.
+mu=0,58 e c=0,25 MPa fissati PRIMA. Misure trovate dopo (Binda 1995, in tesi Bomben, Trieste, tab. 5) per Ispra: mu 0,58, c 0,23, fc 6,2, E 1491 MPa. Quindi mu=0,4 e' un accomodamento: SCARTATO.
 Massimo, kN (su tutto lo spostamento della prova; a Eindhoven spesso e' a fine corsa, non un vero picco):
 | Parete | Prova | Senza attrito | mu 0,58 | mu 0,4 |
 |---|---|---|---|---|
@@ -119,6 +119,21 @@ Massimo, kN (su tutto lo spostamento della prova; a Eindhoven spesso e' a fine c
 - Il calo della resistenza a compressione (Gc=5, valore non da fonte) conta quando il carico e' alto: J7D 149 -> 112, con discesa vera dopo il picco.
 - Nessuna combinazione provata riproduce tutte e tre le Eindhoven.
 
+## Previsione alla cieca su 51 pareti: CRITERIO NON SUPERATO (`cieca/`)
+Protocollo salvato prima dei calcoli (`PROTOCOLLO.md`); dati misurati dalla rassegna PMC8200034; `esito.txt`, `risultati.csv`; rifare con `cieca.py caso`, poi `giudizio.py`.
+| Errore assoluto medio | Tutte (51) | Senza 44-53 (41) | Mattoni pieni 31-34 (4) |
+|---|---|---|---|
+| Modello | 26% | 23% | 63% |
+| Minimo fra pressoflessione e Turnsek | **20%** | **12%** | **6%** |
+| Minimo degli autori (tab. 6) | 25% | 24% | 6% |
+| Solo Turnsek | 41% | 19% | 6% |
+- Il modello sovrastima in media del 20% e di oltre il 20% in 27 pareti su 51: NON cautelativo.
+- Senza 44-53 la formula a mano e' migliore in modo significativo (11 punti, IC 95% 4-19). Su tutte e 51 la differenza (5 punti) non lo e'.
+- Meglio sulle rotture per scorrimento o flessione (16%, pari alla formula); male sul taglio diagonale (28% contro 10%).
+- E 250-1000 fc e Gf 0,01-0,05 (8 pareti): media 1,37-1,50, nessuna variante lo salva. Primo picco invece del massimo (scelto dopo): 23% contro 26%.
+- 44-53: ft di tab. 5 incoerente con tab. 10 nella fonte. Lo schema dei vincoli e' quello delle formule degli autori, non verificato prova per prova. 34 pareti su 51 non arrivano a fine corsa: li' il massimo e' un minorante, quindi la sovrastima vera puo' essere maggiore.
+- **Conseguenza**: il rapporto fragile/limite di circa 0,5 dell'idea G dipende da questa famiglia di modelli non validata: non usarlo come dato.
+
 ## Limiti
 - Sull'arco il metodo NON batte Pardiso. A n=24 il carico iniziale dell'arco non converge.
 - Due calcoli con passi tagliati in modo diverso differiscono fino a circa 0,1% (percorso di danno).
@@ -128,7 +143,6 @@ Massimo, kN (su tutto lo spostamento della prova; a Eindhoven spesso e' a fine c
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
 ## Prossimi passi
-1. Trovare i parametri misurati dei giunti (c, mu, Gc) nelle fonti originali: Raijmakers-Vermeltfoort 1992, Lourenco 1996, Magenes-Calvi 1997. Senza questi non tarare oltre.
-2. Previsione DAVVERO alla cieca su una parete mai usata, parametri fissati prima.
-3. Portare attrito e schiacciamento su facciata e parete con finestre (carico verticale quasi costante, come Ispra).
-4. Solo dopo: fragilita' caso per caso, terza geometria, 3D.
+1. NON sviluppare oltre questo modello di materiale.
+2. Tenere la parte indipendente dal materiale: biblioteca di meccanismi corretta con pochi calcoli (F/G). Usarla sopra formule/modelli gia' validati (pressoflessione + Turnsek per maschio, o software riconosciuto) e giudicarla su queste 53 pareti e poi su una parete con aperture provata davvero (Pavia, Magenes 1995).
+3. Per il Duomo: metodi consolidati (analisi limite cinematica secondo norma, software riconosciuto) come riferimento.
