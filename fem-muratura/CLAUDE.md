@@ -142,7 +142,19 @@ Protocollo salvato prima dei calcoli (`PROTOCOLLO.md`); dati misurati dalla rass
 
 - Misurato solo il taglio globale, non ampiezza e posizione delle fessure.
 
+## Biblioteca di meccanismi + correzione: i mattoni sono gia' pubblicati (letti solo i riassunti)
+- Meccanismi con resistenze casuali: Augusti-Baratta 1972; Ditlevsen-Bjerager 1989.
+- Analisi limite di edifici in muratura + modello sostitutivo + Monte Carlo: Milani-Benasciutti 2010 (10.12989/SEM.2010.34.4.417).
+- **Il piu' vicino**: Zeng 2024, tesi (10.7939/r3-wq4j-hf34): formule di norma corrette con pochi FEM, multi-fedelta', pareti in muratura.
+- Dove indagare con le prove: Cattari et al. 2015 (10.1007/s10518-014-9648-3). Affidabilita' del telaio equivalente su edifici provati: Haindl 2026 (10.5075/epfl-thesis-11260).
+- Non trovata la combinazione esatta su edificio intero con aperture: e' un'applicazione, non un'invenzione. Regola fissata prima: fermarsi qui come ricerca di novita'.
+
+## Dati parete D di Pavia (Magenes 1995; da tesi Gatta, Sapienza, e Bomben, Trieste)
+Spessore 250 mm. In pianta (cm): 115 maschio, 94 porta, 182 maschio, 94 porta, 115 maschio = 600. In altezza dal basso: 214,5 / 169 / 123,5 / 136,5 cm (verificare sul disegno, fig. 2.26 Gatta, quali tratti sono fasce).
+Carichi verticali 248,4 kN (1o piano) e 236,8 kN (2o); peso 18 kN/m3; forze orizzontali uguali ai due piani; mattoni e giunti come Ispra (fc 6,2; c 0,23; mu 0,57-0,58).
+Taglio massimo alla base circa 150 kN. Il valore e' ormai noto: un confronto NON sarebbe piu' alla cieca. Architravi non documentati (Bomben).
+
 ## Prossimi passi
-1. NON sviluppare oltre questo modello di materiale.
-2. Tenere la parte indipendente dal materiale: biblioteca di meccanismi corretta con pochi calcoli (F/G). Usarla sopra formule/modelli gia' validati (pressoflessione + Turnsek per maschio, o software riconosciuto) e giudicarla su queste 53 pareti e poi su una parete con aperture provata davvero (Pavia, Magenes 1995).
-3. Per il Duomo: metodi consolidati (analisi limite cinematica secondo norma, software riconosciuto) come riferimento.
+1. NON sviluppare oltre il modello di materiale ne' cercare novita' in questa combinazione.
+2. Duomo: rilievo/geometria, poi analisi dei meccanismi di collasso (metodo consolidato, secondo norma), con incertezza dei materiali; software riconosciuto come riferimento.
+3. Gli strumenti scritti qui (biblioteca di meccanismi) si possono usare come aiuto al calcolo, non come metodo nuovo.
