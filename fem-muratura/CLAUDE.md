@@ -131,7 +131,7 @@ Protocollo salvato prima dei calcoli (`PROTOCOLLO.md`); dati misurati dalla rass
 - Senza 44-53 la formula a mano e' migliore in modo significativo (11 punti, IC 95% 4-19). Su tutte e 51 la differenza (5 punti) non lo e'.
 - Meglio sulle rotture per scorrimento o flessione (16%, pari alla formula); male sul taglio diagonale (28% contro 10%).
 - E 250-1000 fc e Gf 0,01-0,05 (8 pareti): media 1,37-1,50, nessuna variante lo salva. Primo picco invece del massimo (scelto dopo): 23% contro 26%.
-- 44-53: ft di tab. 5 incoerente con tab. 10 nella fonte. Lo schema dei vincoli e' quello delle formule degli autori, non verificato prova per prova. 34 pareti su 51 non arrivano a fine corsa: li' il massimo e' un minorante, quindi la sovrastima vera puo' essere maggiore.
+- 44-53: ft di tab. 5 incoerente con tab. 10 nella fonte. Lo schema dei vincoli e' quello delle formule degli autori, non verificato prova per prova. 35 pareti su 51 non arrivano a fine corsa: li' il massimo e' un minorante, quindi la sovrastima vera puo' essere maggiore.
 - **Conseguenza**: il rapporto fragile/limite di circa 0,5 dell'idea G dipende da questa famiglia di modelli non validata: non usarlo come dato.
 
 ## Limiti
