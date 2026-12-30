@@ -158,3 +158,10 @@ Taglio massimo alla base circa 150 kN. Il valore e' ormai noto: un confronto NON
 1. NON sviluppare oltre il modello di materiale ne' cercare novita' in questa combinazione.
 2. Duomo: rilievo/geometria, poi analisi dei meccanismi di collasso (metodo consolidato, secondo norma), con incertezza dei materiali; software riconosciuto come riferimento.
 3. Gli strumenti scritti qui (biblioteca di meccanismi) si possono usare come aiuto al calcolo, non come metodo nuovo.
+
+## RIPARTIRE DA QUI
+Richiesta dell'utente: alla ripresa, estendere a **tutto l'edificio** (Duomo di Modena).
+1. Serve la geometria: chiedere se esiste un rilievo (piante, sezioni, nuvola di punti); altrimenti cercare le dimensioni pubblicate, con fonte per ogni misura.
+2. Dividere in parti (facciata, navate, archi, volte, absidi; legame con la Ghirlandina a parte) e calcolare i meccanismi di collasso di ciascuna.
+3. Materiali incerti: risultato con margine, e quali misure contano di piu'. Studio preliminare, non verifica ufficiale.
+Le fonti scaricate non sono nel repo: PMC8200034 (rassegna) e tesi Bomben https://arts.units.it/bitstream/11368/3074943/2/PhD_Bomben.pdf ; i dati utili sono in `cieca/pareti.csv` e in questo file. Le curve grezze `cieca/ris/` non sono salvate: si rigenerano con `cieca.py` (circa 30 minuti), la sintesi e' in `cieca/risultati.csv`.
