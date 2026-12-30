@@ -1,0 +1,16 @@
+
+ parete N 120 cedono a peso proprio/scartati 0 0 | senza discesa vista: fine 3 0 rada 42
+  fine/limite: con calo 0.536, fermati prima 0.580
+  tempi medi: fine 5.4 rada 1.6 limite 0.23 s | rapporto fine/limite med 0.54 (0.45-0.61) | q5 fine 0.346, q5 limite 0.721
+  dispersione log %: H 18.1 | H-limite 10.1 | H-rada 4.3 | corr limite 0.85 rada 0.98
+  costo  6 calcoli fini, errore rms % su q5/q10/mediana: G 8.7/7.2/7.1 | Gb 15.4/11.2/7.5 | Gr 11.1/8.7/7.2 | LN 22.1/14.9/9.1 | RS 18.5/11.7/5.8 | MR 15.9/9.1/5.8 | G3 8.0/6.9/7.1
+  costo 10 calcoli fini, errore rms % su q5/q10/mediana: G 7.1/6.1/6.7 | Gb 14.6/9.5/6.4 | Gr 10.9/7.5/6.4 | LN 19.0/11.8/7.1 | RS 15.1/8.6/5.1 | MR 13.9/6.7/5.3 | G3 5.7/5.9/6.5
+  costo 20 calcoli fini, errore rms % su q5/q10/mediana: G 5.3/5.4/6.3 | Gb 11.1/6.3/6.0 | Gr 8.9/5.5/5.9 | LN 13.4/7.9/6.5 | RS 9.8/5.1/4.8 | MR 11.3/4.2/4.9 | G3 4.3/5.5/6.2
+
+ facciata N 120 cedono a peso proprio/scartati 0 0 | senza discesa vista: fine 13 0 rada 38
+  fine/limite: con calo 0.502, fermati prima 0.456
+  tempi medi: fine 13.9 rada 3.7 limite 0.61 s | rapporto fine/limite med 0.51 (0.36-0.57) | q5 fine 0.245, q5 limite 0.636
+  dispersione log %: H 20.3 | H-limite 13.9 | H-rada 10.3 | corr limite 0.76 rada 0.88
+  costo  6 calcoli fini, errore rms % su q5/q10/mediana: G 20.3/15.3/6.1 | Gb 19.7/15.9/7.2 | Gr 19.2/14.9/6.2 | LN 20.6/15.6/8.8 | RS 19.1/14.5/6.1 | MR 20.4/14.6/6.1 | G3 22.6/16.3/6.9
+  costo 10 calcoli fini, errore rms % su q5/q10/mediana: G 16.4/11.9/5.1 | Gb 15.0/12.1/5.8 | Gr 14.8/10.8/5.5 | LN 16.1/12.0/7.4 | RS 13.6/10.0/5.1 | MR 17.1/12.2/5.5 | G3 19.4/14.5/6.8
+  costo 20 calcoli fini, errore rms % su q5/q10/mediana: G 12.0/9.1/3.9 | Gb 10.2/7.3/4.5 | Gr 10.4/6.9/4.4 | LN 11.8/8.0/5.9 | RS 9.3/5.8/4.2 | MR 14.2/9.5/4.4 | G3 17.3/12.6/4.6

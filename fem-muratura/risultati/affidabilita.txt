@@ -1,0 +1,5 @@
+pannello 64, passo 0.05 contro 0,025: taglio max 0.86%, danno L1 12%
+pannello 64, passo 0.0125 contro 0,025: taglio max 0.68%, danno L1 9%
+cubo 16, tol 1e-3 contro 1e-5: taglio max 0.19%, its 17/39, danno L1 5%
+cubo 8 contro 24: danno L1 84%
+cubo 16 contro 24: danno L1 35%

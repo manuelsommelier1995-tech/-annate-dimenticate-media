@@ -1,0 +1,9 @@
+conci perturb 1%: danno L1 ['11%', '2%', '9%', '12%', '13%'] apertura ['26%', '15%', '23%', '28%', '30%'] V fin ['-0.1%', '-0.2%', '-0.2%', '-0.2%', '-0.2%']
+grad perturb 1%: danno L1 ['4%', '8%', '4%', '11%', '2%'] apertura ['21%', '47%', '18%', '63%', '11%'] V fin ['+0.1%', '+0.2%', '+0.1%', '+0.3%', '-0.1%']
+banda perturb 1%: danno L1 ['31%', '23%', '22%', '40%', '41%'] apertura ['58%', '35%', '33%', '72%', '63%'] V fin ['+0.7%', '+0.6%', '+0.4%', '+0.5%', '+0.4%']
+pose: V fin [81.  80.9 80.4 80.8 80.9 80.2 80.  80.2 78.3 80.5 81.6 80.3] media 80.43 cv 1.0%
+posa singola vs media: danno 32% apertura 65%, tempo tot 17s
+stessa posa, 32 vs 64: danno 4% apertura 10%
+media pose 32 vs 64                V max  1.06% fin +0.53% | danno   3% (8x8   3%) | apertura   6% (8x8   5%) | t 16.5s its 51 gdl 2113 tagli 0 sec 0
+6 pose vs altre 6                  V max  1.50% fin +0.66% | danno  16% (8x8  11%) | apertura  31% (8x8  22%) | t 6.0s its 51 gdl 2113 tagli 0 sec 0
+media pose 32 storta vs 64         V max  4.88% fin +2.68% | danno  28% (8x8  28%) | apertura  28% (8x8  21%) | t 12.0s its 50 gdl 2113 tagli 0 sec 0

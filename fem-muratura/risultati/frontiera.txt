@@ -1,0 +1,21 @@
+pannello_32_pardiso_0_1.4_latiNone                1.5s  errore max 2.06%  finale 0.49%
+pannello_64_pardiso_0_1.4_latiNone                9.2s  errore max 1.17%  finale 0.33%
+pannello_64_albero_0_1.4_lati0.0                 10.1s  errore max 1.11%  finale 0.38%
+pannello_96_pardiso_0_1.4_latiNone               23.6s  errore max 0.45%  finale 0.12%
+pannello_128_albero_0_1.4_lati0.0                33.6s  errore max 0.27%  finale 0.27%
+pannello_128_albero_0_1.4_latiNone               51.8s  errore max 0.00%  finale 0.00%
+pannello_128_pardiso_0_1.4_latiNone              57.8s  errore max 0.00%  finale 0.00%
+pannello_128_splu_0_1.4_latiNone                112.7s  errore max 0.00%  finale 0.00%
+  Richardson 32+64: 10.6s  errore max 0.96%  finale 0.27%
+  Richardson 64+96: 32.8s  errore max 0.72%  finale 0.05%
+pilastro_8_pardiso_0_0.9_latiNone                 1.4s  errore max 2.05%  finale 2.05%
+pilastro_12_albero_0_0.9_lati2.0                  4.9s  errore max 2.64%  finale 2.64%
+pilastro_12_pardiso_0_0.9_latiNone                7.6s  errore max 0.88%  finale 0.88%
+pilastro_16_albero_0_0.9_lati2.0                 14.3s  errore max 1.89%  finale 1.89%
+pilastro_16_pardiso_0_0.9_latiNone               27.2s  errore max 0.46%  finale 0.46%
+pilastro_24_albero_0_0.9_lati2.0                 57.3s  errore max 1.47%  finale 1.47%
+pilastro_20_pardiso_0_0.9_latiNone               99.5s  errore max 0.32%  finale 0.32%
+pilastro_24_pardiso_0_0.9_latiNone              304.4s  errore max 0.00%  finale 0.00%
+pilastro_24_albero_0_0.9_lati0.0                389.8s  errore max 0.61%  finale 0.15%
+  Richardson 8+12: 9.0s  errore max 0.32%  finale 0.05%
+  Richardson 12+16: 34.7s  errore max 0.37%  finale 0.08%
